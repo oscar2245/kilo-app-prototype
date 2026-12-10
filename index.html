@@ -138,8 +138,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(230,22,35,.55);ou
 .share{aspect-ratio:9/16;max-width:230px;margin:0 auto;border-radius:18px;border:1px solid rgba(217,164,65,.35);background:linear-gradient(180deg,#14161A,#0B0C0E);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
 .share .k{height:22px}
 /* demo strip */
-.demo-bar{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}
-.demo-bar::-webkit-scrollbar{display:none}
+.demo-bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px;overflow:visible}
+.demo-bar button{line-height:1.4}
 .demo-bar button{all:unset;cursor:pointer;white-space:nowrap;font-size:10.5px;padding:7px 10px;border-radius:999px;border:1px dashed rgba(217,164,65,.4);color:var(--gold);font-family:var(--kufi)}
 .demo-bar button[aria-pressed="true"]{background:rgba(217,164,65,.16);border-style:solid}
 /* misc */
@@ -375,6 +375,7 @@ function bars(){
 }
 function silSvg(p){
   const shift = 460 - (460 * p/100);
+  const on = p>0 ? 1 : 0;
   return `<div class="sil ${p===100?'full':''}">
     <div class="halo"></div>
     <svg viewBox="0 0 220 460" role="img" aria-label="سيلويت بيتعبى ${p}%">
@@ -383,9 +384,17 @@ function silSvg(p){
           <stop offset="0" stop-color="#E61623"/><stop offset=".52" stop-color="#D9A441"/><stop offset="1" stop-color="#FFFFFF"/>
         </linearGradient>
         <mask id="lvl"><rect id="lvlRect" x="0" y="0" width="220" height="460" fill="#fff" style="transform:translateY(${shift}px);transition:transform .5s cubic-bezier(.4,0,.2,1)"/></mask>
+        <linearGradient id="surface" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="body"><path d="${SIL_D}"/></clipPath>
       </defs>
       <path d="${SIL_D}" fill="#1D1F23"/>
       <path d="${SIL_D}" fill="url(#energy)" mask="url(#lvl)"/>
+      <g clip-path="url(#body)" opacity="${on}">
+        <rect x="0" y="${shift-16}" width="220" height="16" fill="url(#surface)"/>
+        <rect x="0" y="${shift-1.6}" width="220" height="3.2" fill="#FFFFFF" opacity=".92"/>
+      </g>
       <path d="${SIL_D}" fill="none" stroke="#E61623" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/>
     </svg></div>`;
 }
@@ -695,4 +704,4 @@ render();
 
 </script>
 </body>
-</html>
+          </html>
